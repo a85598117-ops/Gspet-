@@ -1,0 +1,6 @@
+{
+  "name": "GSPET",
+  "description": "Pet products distribution business management app for India with Admin and Salesman panels, inventory tracking, order booking, reports, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

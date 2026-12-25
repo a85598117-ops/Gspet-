@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="gspet_emerald">#FF0B4F4A</color>
+    <color name="gspet_emerald_dark">#FF073632</color>
+    <color name="gspet_amber">#FFE8871E</color>
+    <color name="gspet_surface">#FFF6F7F5</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

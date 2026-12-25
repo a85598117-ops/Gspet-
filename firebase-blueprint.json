@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Trusted administrator UID allowlist entry.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Admin verified Google email." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and assigned business role.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Full display name." },
+        "email": { "type": "string", "description": "Google account email." },
+        "phone": { "type": "string", "description": "Optional mobile number." },
+        "role": { "type": "string", "enum": ["ADMIN", "SALESMAN"] },
+        "territory": { "type": "string", "description": "Optional sales territory." },
+        "status": { "type": "string", "enum": ["ACTIVE", "INACTIVE"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "displayName", "email", "role", "status", "createdAt", "updatedAt"]
+    },
+    "Salesman": {
+      "title": "Salesman",
+      "description": "Admin-managed salesman account and target record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "territory": { "type": "string" },
+        "monthlyTarget": { "type": "number" },
+        "status": { "type": "string", "enum": ["ACTIVE", "INACTIVE"] },
+        "linkedUserId": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["name", "username", "email", "phone", "territory", "monthlyTarget", "status", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "GSPET pet product catalog item with pricing and inventory.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "brand": { "type": "string" },
+        "category": { "type": "string", "enum": ["Dog Food", "Cat Food", "Treats", "Grooming", "Health & Care", "Accessories", "Toys"] },
+        "sku": { "type": "string" },
+        "unit": { "type": "string" },
+        "mrp": { "type": "number" },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "stockQty": { "type": "integer" },
+        "lowStockThreshold": { "type": "integer" },
+        "imageUrl": { "type": "string", "description": "HTTPS URL or compressed Base64 data URI." },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "INACTIVE"] },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["name", "brand", "category", "unit", "mrp", "purchasePrice", "sellingPrice", "stockQty", "lowStockThreshold", "status", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Retail pet shop or veterinary clinic customer record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "businessName": { "type": "string" },
+        "mobile": { "type": "string" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "gstNumber": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdByName": { "type": "string" },
+        "totalOrders": { "type": "integer" },
+        "totalSpent": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["name", "mobile", "address", "createdByUid", "createdByName", "totalOrders", "totalSpent", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer distribution order booked by salesman or admin.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string" },
+        "orderDateMillis": { "type": "integer" },
+        "salesmanUid": { "type": "string" },
+        "salesmanName": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerMobile": { "type": "string" },
+        "customerAddress": { "type": "string" },
+        "customerGst": { "type": "string" },
+        "items": { "type": "array", "description": "Bounded array of up to 30 order line item maps." },
+        "primaryProductName": { "type": "string" },
+        "primaryBrand": { "type": "string" },
+        "totalQuantity": { "type": "integer" },
+        "totalMrp": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "finalAmount": { "type": "number" },
+        "amountPaid": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "PARTIAL", "PAID"] },
+        "orderStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "DELIVERED"] },
+        "notes": { "type": "string" },
+        "rejectionReason": { "type": "string" },
+        "approvedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["orderNumber", "orderDateMillis", "salesmanUid", "salesmanName", "customerId", "customerName", "items", "primaryProductName", "primaryBrand", "totalQuantity", "totalMrp", "totalAmount", "discountAmount", "finalAmount", "amountPaid", "paymentStatus", "orderStatus", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Trusted admin role registry."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles keyed by Firebase Auth UID."
+    },
+    "/salesmen/{salesmanId}": {
+      "schema": { "$ref": "#/entities/Salesman" },
+      "description": "Admin-managed salesman accounts and targets."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Pet product catalog and inventory."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Pet shop and clinic customer records."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer sales orders and status tracking."
+    }
+  }
+}
